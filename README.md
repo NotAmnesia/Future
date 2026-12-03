@@ -1,40 +1,39 @@
 # Future
 
-**iOS IPA App** – Futuristic Start Screen
+**iOS App** – Futuristic Start Screen
 
-A native SwiftUI iOS app with a clean, dark, space-themed start screen.
+A native SwiftUI iOS app with a dark space-themed start screen.
 
 ## Project Structure
 
 ```
+Future.xcodeproj/
 Future/
-├── FutureApp.swift      # App entry point
-└── ContentView.swift    # Main start screen
+├── FutureApp.swift
+├── ContentView.swift
+└── Assets.xcassets/
+codemagic.yaml
 ```
 
-## How to build the IPA
+## Build with Codemagic
 
-1. Open **Xcode** on a Mac
-2. Create a new **iOS App** project (SwiftUI + Swift)
-3. Name it `Future`
-4. Delete the default `ContentView.swift` and `*App.swift` that Xcode creates
-5. Copy the two files from the `Future/` folder in this repo into your Xcode project
-6. Set your **Team** and **Bundle Identifier** in Signing & Capabilities
-7. Select a real device or Generic iOS Device
-8. Product → Archive
-9. In the Organizer window → Distribute App → Ad Hoc / Development / App Store
+1. Go to [codemagic.io](https://codemagic.io)
+2. Connect this repository
+3. Start a build using the `ios-workflow`
 
-This will produce a signed `.ipa` file.
+The build is configured to produce an **unsigned** `.ipa` that you can later sign with tools like Sideloadly, AltStore, or TrollStore.
 
-> Note: To install on a physical device you need an Apple Developer account (free or paid).
+> Note: Automated builds without proper signing certificates often fail or produce unsigned IPAs. You may still need to sign it yourself.
 
 ## Current Features
 
 - Dark gradient background with stars
-- Glowing "FUTURE" title
+- Glowing **FUTURE** title
 - "IPA APP" tagline
 - Animated Enter button
 
-## Next
+## Bundle Identifier
 
-Tell me what features or screens you want next and I’ll add them!
+`com.notamnesia.future`
+
+You can change this later if needed.
